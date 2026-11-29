@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <circuit>
-  <version>1</version>
+  <version>2</version>
   <attributes/>
   <visualElements>
     <visualElement>
@@ -730,16 +730,23 @@
         </entry>
         <entry>
           <string>externalInputs</string>
-          <string>A,B,S</string>
+          <string>A:32,B:32,S</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module Mux2x1_32bits(input A, B, input S, output Y);
+          <string>module Mux2x1_32bits(A, B, S, Y);
+	input [31:0] A; 
+	input [31:0] B;	
+	input S;
+
+	output [31:0] Y;
+
+	assign Y=(S==0?A:B);	
 endmodule</string>
         </entry>
         <entry>
           <string>externalOutputs</string>
-          <string>Y</string>
+          <string>Y:32</string>
         </entry>
       </elementAttributes>
       <pos x="-1580" y="-1020"/>
@@ -757,16 +764,23 @@ endmodule</string>
         </entry>
         <entry>
           <string>externalInputs</string>
-          <string>S,A,B</string>
+          <string>S,A:32,B:32</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module Mux2x1_32bits(input S, A, B, output Y);
+          <string>module Mux2x1_32bits(S, A, B, Y);
+	input S;
+	input [31:0] A; 
+	input [31:0] B;
+
+	output [31:0] Y;
+
+	assign Y=(S==0?A:B);	
 endmodule</string>
         </entry>
         <entry>
           <string>externalOutputs</string>
-          <string>Y</string>
+          <string>Y:32</string>
         </entry>
       </elementAttributes>
       <pos x="-20" y="-700"/>
@@ -784,16 +798,22 @@ endmodule</string>
         </entry>
         <entry>
           <string>externalInputs</string>
-          <string>S,A,B</string>
+          <string>S,A:32,B:32</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module Mux2x1_32bits(input S, A, B,  output Y);
+          <string>module Mux2x1_32bits(S, A, B, Y);
+	input S;
+	input [31:0] A; 
+	input [31:0] B;
+	output [31:0] Y;
+
+	assign Y=(S==0?A:B);	
 endmodule</string>
         </entry>
         <entry>
           <string>externalOutputs</string>
-          <string>Y</string>
+          <string>Y:32</string>
         </entry>
       </elementAttributes>
       <pos x="-520" y="-780"/>
@@ -919,16 +939,22 @@ endmodule</string>
         </entry>
         <entry>
           <string>externalInputs</string>
-          <string>S,A,B</string>
+          <string>S,A:5,B:5</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module mux2x1_5bits (input S, A, B, output Y);
+          <string>module mux2x1_5bits (S, A, B, Y);
+	input S;
+	input [4:0] A;
+	input [4:0] B;
+	output [4:0] Y;
+
+	assign Y=(S==0?A:B);
 endmodule</string>
         </entry>
         <entry>
           <string>externalOutputs</string>
-          <string>Y</string>
+          <string>Y:5</string>
         </entry>
       </elementAttributes>
       <pos x="-1080" y="-780"/>
