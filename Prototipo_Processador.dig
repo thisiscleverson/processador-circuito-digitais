@@ -831,16 +831,20 @@ endmodule</string>
         </entry>
         <entry>
           <string>externalInputs</string>
-          <string>A</string>
+          <string>A:32</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module Soma4(input A, output Y);
+          <string>module Soma4(A, Y);
+	input [31:0] A;
+	output [31:0] Y;
+
+	assign Y= A + 4;
 endmodule</string>
         </entry>
         <entry>
           <string>externalOutputs</string>
-          <string>Y</string>
+          <string>Y:32</string>
         </entry>
       </elementAttributes>
       <pos x="-1620" y="-940"/>
