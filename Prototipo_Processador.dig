@@ -1062,28 +1062,43 @@ endmodule</string>
         </entry>
         <entry>
           <string>externalInputs</string>
-          <string>RegRd1,RegRd2,RegWr,WrData,Write,rst,clk,RbAdd</string>
+          <string>RegRd1:5,RegRd2:5,RegWr:5,WrData:32,Write,rst,clk,RbAdd:5</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module BancoReg(RegRd1, RegRd2, RegWr, WrData, Write, rst, clk, RbAdd, output RdData1, RdData2, Rb);
-	input RegRd1;
-	input RegRd2; 
-	input egWr;
-	input WrData; 
-	input Write;
-	input rst;
-	input clk; 
-	input RbAdd;
+          <string>module BancoReg(
+	input [4:0] RegRd1,
+	input [4:0] RegRd2, 
+	input [4:0] RegWr,
+	input [31:0] WrData, 
+	input Write,
+	input rst,
+	input clk,
+	input [4:0] RbAdd,
+	output [31:0] RdData1,
+	output [31:0] RdData2, 
+	output [31:0] Rb
+);
+	reg [31:0] regs [0:31];
+    	integer i;
 
-	output RdData1;
-	output RdData2; 
-	output Rb;
+    	always @(posedge clk or negedge rst) begin
+        	if (!rst) begin
+            		for (i = 0; i &lt; 32; i = i + 1)
+                		regs[i] &lt;= i;
+        	end else if (Write) begin
+            		regs[RegWr] &lt;= WrData;
+        	end
+    	end
+
+    	assign RdData1 = regs[RegRd1];
+    	assign RdData2 = regs[RegRd2];
+    	assign Rb = regs[RbAdd];
 endmodule</string>
         </entry>
         <entry>
           <string>externalOutputs</string>
-          <string>RdData1,RdData2,Rb</string>
+          <string>RdData1:32,RdData2:32,Rb:32</string>
         </entry>
         <entry>
           <string>Width</string>
