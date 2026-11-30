@@ -889,16 +889,36 @@ endmodule</string>
         </entry>
         <entry>
           <string>externalInputs</string>
-          <string>A,B,Op</string>
+          <string>A:32,B:32,Op:4</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module ULA (input A, B, Op, output zero,  Y);
+          <string>module ULA (A, B, Op, zero, Y);
+	input [31:0] A;
+	input [31:0] B;
+	input [3:0] Op;
+
+	output zero;
+	output reg[31:0] Y;
+
+	always @(*)begin
+		case (Op)
+		4&apos;b0000: Y = A &amp; B;
+		4&apos;b0001: Y = A | B;
+		4&apos;b0010: Y = A + B;
+		4&apos;b0110: Y = A - B;
+		4&apos;b0111: Y = A &lt; B;
+		4&apos;b1100: Y = A ~| B;
+		default: Y = 0;
+		endcase
+	end
+	
+	assign zero = (Y==0?1:0);
 endmodule</string>
         </entry>
         <entry>
           <string>externalOutputs</string>
-          <string>zero,Y</string>
+          <string>zero,Y:32</string>
         </entry>
       </elementAttributes>
       <pos x="-360" y="-800"/>
@@ -1046,8 +1066,19 @@ endmodule</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module BancoReg( input RegRd1, RegRd2, RegWr, WrData, Write, rst, clk, RbAdd, output RdData1, RdData2, Rb);
+          <string>module BancoReg(RegRd1, RegRd2, RegWr, WrData, Write, rst, clk, RbAdd, output RdData1, RdData2, Rb);
+	input RegRd1;
+	input RegRd2; 
+	input egWr;
+	input WrData; 
+	input Write;
+	input rst;
+	input clk; 
+	input RbAdd;
 
+	output RdData1;
+	output RdData2; 
+	output Rb;
 endmodule</string>
         </entry>
         <entry>
