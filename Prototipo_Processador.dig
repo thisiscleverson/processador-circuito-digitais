@@ -916,16 +916,18 @@ endmodule</string>
         </entry>
         <entry>
           <string>externalInputs</string>
-          <string>A</string>
+          <string>A:16</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module ExtensorSinal(input A, output Y);
+          <string>module ExtensorSinal(input [15:0] A, output [31:0] Y);
+	
+	assign Y = {{16{A[15]}}, A};
 endmodule</string>
         </entry>
         <entry>
           <string>externalOutputs</string>
-          <string>Y</string>
+          <string>Y:32</string>
         </entry>
       </elementAttributes>
       <pos x="-1320" y="-580"/>
