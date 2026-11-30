@@ -1142,16 +1142,22 @@ endmodule</string>
         </entry>
         <entry>
           <string>externalInputs</string>
-          <string>endereco,desvio</string>
+          <string>endereco:32,desvio:32</string>
         </entry>
         <entry>
           <string>Code</string>
-          <string>module somaPcDesvio (input endereco, desvio, output enderecoDesvio);
+          <string>module somaPcDesvio (endereco, desvio, enderecoDesvio);
+	input [31:0] endereco;
+	input [31:0] desvio;
+	output [31:0] enderecoDesvio;
+
+	assign enderecoDesvio = endereco + (desvio * 4);
+	
 endmodule</string>
         </entry>
         <entry>
           <string>externalOutputs</string>
-          <string>enderecoDesvio</string>
+          <string>enderecoDesvio:32</string>
         </entry>
         <entry>
           <string>Width</string>
